@@ -1,0 +1,12 @@
+issue,rows_affected,fix,count_before,count_after
+Mixed UTC and IST timestamps (legacy_pos ends in 'Z'),102224,Identified trailing 'Z' (100% legacy_pos); parsed as UTC and added +05:30 to convert to IST,340249,340249
+Non-standard city spellings (13 raw variants incl. trailing spaces),102359,"Applied strip().lower() then mapped to 4 canonical names (Bengaluru, Mumbai, Gurugram, Hyderabad)",340249,340249
+Duplicate order_ids (all pairs of 2; identical after UTC->IST & city fix),3702,"Kept 1 row per order_id (prefer app). Breakdown: {'app+app': 1845, 'app+legacy_pos': 1547, 'legacy_pos+legacy_pos': 310}",340249,336547
+"Test orders (C_TEST_QA, is_test=True, Rs 1 GMV; 917 raw incl. dupes)",900,Removed all QA test rows,336547,335647
+"Refunds stored as negative rows (-R, status=REFUNDED; 10128 raw incl. dupes)",10005,Separated into refunds_clean table linked to parent order via parent_order_id (exact 6h lag),335647,325642
+"Cancelled orders (status=CANCELLED, null delivered_minutes; 8793 raw incl. dupes)",8661,Moved to cancelled_orders table; excluded from delivered-only analysis,325642,316981
+Orphan / over-100% refunds,0,"Verified: all 10,005 refunds link to a DELIVERED parent (ratio 20%-100%, mean 60.0%)",316981,316981
+Refunds crossing launch/night-day boundary (6h lag),4303,"Attach refunds by parent_order_id, not refund timestamp (33 pre-launch orders refunded post-launch)",316981,316981
+Store / rider / customer city mismatches,0,"Verified: 0 mismatches across store, rider, and customer dimensions",316981,316981
+Null delivered_minutes on DELIVERED orders,0,"Verified: nulls exist only on CANCELLED (8,661) and REFUNDED (10,005) deduped rows",316981,316981
+Night orders from non-night stores or pre-launch,0,"Verified: all 29,343 night orders are post-launch and from the 16 night-enabled stores",316981,316981

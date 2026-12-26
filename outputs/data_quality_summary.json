@@ -1,0 +1,29 @@
+{
+  "raw_rows": 340249,
+  "utc_raw_rows": 102224,
+  "city_variants_raw": 13,
+  "city_rows_changed": 102359,
+  "duplicate_rows_removed": 3702,
+  "duplicate_source_pairs": {
+    "app+app": 1845,
+    "app+legacy_pos": 1547,
+    "legacy_pos+legacy_pos": 310
+  },
+  "duplicate_raw_city_diffs": 1794,
+  "test_rows_removed_deduped": 900,
+  "test_rows_raw": 917,
+  "refund_rows_separated_deduped": 10005,
+  "refund_rows_raw": 10128,
+  "cancelled_rows_excluded_deduped": 8661,
+  "cancelled_rows_raw": 8793,
+  "delivered_clean_orders": 316981,
+  "post_launch_delivered_orders": 173726,
+  "post_launch_night_orders": 29343,
+  "num_nights_since_launch": 56,
+  "active_store_nights": 896,
+  "total_possible_store_nights": 896,
+  "date_min_ist": "2026-08-03 06:00:31",
+  "date_max_ist": "2026-11-22 23:59:33",
+  "cross_period_refunds": 33,
+  "cross_band_refunds": 4303
+}

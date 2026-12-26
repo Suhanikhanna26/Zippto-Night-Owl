@@ -1,0 +1,5 @@
+metric,control_mean,control_sd,mde_abs_80pct,mde_rel_pct_80pct,observed_diff,above_mde
+Conversion (% >=1 night order),0.2118,0.4086,0.0112,5.28,0.0035,False
+Night orders / assigned user,0.6501,1.4579,0.0399,6.13,0.0966,True
+Night variable CM / user (Rs),40.2984,98.7428,2.6997,6.7,-12.4774,True
+Day orders / assigned user,3.4213,3.0202,0.0826,2.41,0.0326,False

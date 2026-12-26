@@ -1,0 +1,7 @@
+scenario,orders,var_cm_per_order,fixed_per_order,cm_per_order,total_cm_inr
+1_baseline_excl_refunds,29343,48.71,70.23,-21.52,-631513.43
+2_incl_refunds_22pct_gp,29343,45.87,70.23,-24.36,-714893.05
+3_incl_refunds_100pct_gmv,29343,35.79,70.23,-34.44,-1010511.71
+4_rider_cost_day_rate_34,29343,72.71,70.23,2.48,72718.57
+5_all_orders_fee_25_fixed_vol,29343,62.13,70.23,-8.1,-237663.43
+6_all_orders_fee_0_fixed_vol,29343,37.13,70.23,-33.1,-971238.43

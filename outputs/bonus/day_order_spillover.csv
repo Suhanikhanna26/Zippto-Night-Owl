@@ -1,0 +1,6 @@
+analysis,group_1_mean,group_2_mean,diff,ci_lo,ci_hi,p_value,note
+a) Causal ITT: Free vs Control (post day orders/user),3.4539,3.4213,0.0326,-0.026,0.0912,0.2752,MDE=0.0826 (2.41% rel); CAUSAL — trust this
+b1) Obs. PRE-launch day orders/user (night vs others),3.4539,3.3991,0.0548,-0.0162,0.1258,0.13,Selection bias baseline gap
+b2) Obs. POST-launch day orders/user (night vs others),3.4391,3.4373,0.0018,-0.0694,0.0731,0.96,Confounded by pre-launch gap
+"b3) Obs. DiD (post - pre day orders, night vs others)",-0.0148,0.0382,-0.053,-0.1141,0.0081,0.0889,"Boot 95% CI [-0.1130, 0.0112]; observational only"
+d) Within-user paired: Night users post vs pre day orders,3.4391,3.4539,-0.0148,,,0.5914,"n=8,968 night users; paired t=-0.54"

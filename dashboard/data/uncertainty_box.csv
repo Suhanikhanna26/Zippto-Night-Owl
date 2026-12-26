@@ -1,0 +1,12 @@
+outcome,diff,ci_lo,ci_hi,p_value,p_holm_6,verdict,power_note
+a) Night conversion (% users >=1 order),0.003531,-0.004307,0.011369,0.377279,0.8255100000000001,NOISE (underpowered),MDE 1.12 pp (5.28% rel) — underpowered for +0.35 pp gap
+b1) Night orders per assigned user,0.096577,0.06696,0.126193,0.0,0.0,CLEAR cumulative (but fades to 0% in W8),MDE 0.0399 (6.13% rel) — powered; note faded to 0% by W8
+b2) Night orders per converting user*,0.398249,0.32914,0.467359,0.0,,DESCRIPTIVE ONLY (selection caveat),—
+"c) Night AOV (Rs, clustered by user)",0.993219,-4.207013,6.19345,0.708144,0.8255100000000001,NOISE (flat),User-clustered SE — no basket size shift
+d1) Night variable CM per assigned user (Rs),-12.477387,-14.155448,-10.799325,0.0,0.0,CLEAR (negative),MDE Rs 2.70 (6.70% rel) — overwhelmingly negative
+d2) Night variable CM after refunds per user (Rs),-12.734112,-14.346892,-11.121333,0.0,,CLEAR (negative),—
+"d3) Night total CM per user (after store cost, Rs)",-12.019421,-13.697483,-10.34136,0.0,,CLEAR (negative),—
+e1) Day orders per assigned user,0.03263,-0.025978,0.091237,0.27517,0.8255100000000001,NOISE (no detectable spillover),MDE 0.0826 (2.41% rel) — no halo or cannibalisation >=2.4%
+e2) Day variable CM per assigned user (Rs),5.012357,-1.068733,11.093446,0.106199,,NOISE (flat),—
+e3) Total (day+night) var CM per user (Rs),-7.46503,-13.772105,-1.157954,0.020353,0.081412,UNCLEAR / SUGGESTIVE (Holm p=0.081),"Noisy day variance (+Rs 5.01, p=0.106) widens uncertainty"
+e4) Total (day+night) full CM per user (Rs),-7.007064,-13.31414,-0.699989,0.029445,,UNCLEAR / SUGGESTIVE (raw p=0.029),—

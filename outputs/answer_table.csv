@@ -1,0 +1,13 @@
+q_num,question,answer,sql_file
+Q1,Delivered orders after cleaning (16 weeks),"316,981",sql/q01.sql
+Q2,Net GMV by city since launch (ranked),Bengaluru (Rs 3.21 cr) > Mumbai (Rs 2.92 cr) > Gurugram (Rs 1.70 cr) > Hyderabad (Rs 1.68 cr),sql/q02.sql
+Q3,Night order share since launch (%),"16.89% (29,343 / 173,726)",sql/q03.sql
+Q4,Average order value (GMV) since launch,Night Rs 475.08 | Day Rs 575.30,sql/q04.sql
+Q5,On-time % since launch,Night 80.31% | Day 66.58%,sql/q05.sql
+Q6,Contribution margin per order since launch,Night Rs -21.52 | Day Rs +97.17,sql/q06.sql
+Q7,City with most negative CM per night order,Hyderabad (Rs -52.14),sql/q07.sql
+Q8,Night repeat rate (>=2 orders / >=1 order),"85.72% (7,687 / 8,968)",sql/q08.sql
+Q9,Refund rate (% of GMV) since launch,Night 2.72% | Day 1.81%,sql/q09.sql
+Q10,Duplicate order rows removed,"3,702",sql/q10.sql
+Q11,Raw rows stamped in UTC,"102,224",sql/q11.sql
+Q12,Experiment night orders/assigned user & lift,Free 0.7467 vs Control 0.6501 (+14.85% lift),sql/q12.sql

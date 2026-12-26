@@ -1,0 +1,23 @@
+# Raw dataset & archives (download separately from dataset URL)
+data_extracted/
+*.zip
+*.tar.gz
+
+# Generated large intermediate database & full cleaned CSVs (rebuilt by src/clean.py)
+outputs/data_cleaned/
+
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Streamlit secrets & local config
+.streamlit/secrets.toml
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

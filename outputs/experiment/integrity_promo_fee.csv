@@ -1,0 +1,9 @@
+day_part,experiment_group,promo_code,delivery_fee,orders
+night,free_delivery,NIGHT15,0.0,2837
+night,free_delivery,NONE,0.0,12917
+night,control,NIGHT15,25.0,2480
+night,control,NONE,25.0,11109
+day,free_delivery,NONE,15.0,59818
+day,free_delivery,SAVE15,15.0,13053
+day,control,NONE,15.0,58733
+day,control,SAVE15,15.0,12779

@@ -1,0 +1,6 @@
+scope,night_orders,store_nights,var_cm_per_order,fixed_cost_per_order,cm_per_order,breakeven_orders_per_sn,actual_mean_orders_per_sn,actual_median_sn,actual_p10_sn,actual_p90_sn,actual_min_sn,actual_max_sn,volume_lift_needed_pct,pct_store_nights_profitable,current_avg_fee,breakeven_fee_at_curr_vol,current_aov,breakeven_aov_at_curr_vol,actual_sn_profitable_count,actual_sn_profitable_pct
+ALL CITIES,29343,896,48.71,70.23,-21.52,47.22,32.75,31.0,19.0,49.0,10,66,44.2,12.05,11.58,33.1,475.08,572.9,141,15.74
+Bengaluru,10070,224,49.39,51.16,-1.77,46.57,44.96,45.0,35.0,54.0,24,66,3.6,42.86,11.75,13.51,477.32,485.36,98,43.75
+Mumbai,8973,224,48.01,57.42,-9.41,47.91,40.06,40.0,32.0,48.7,21,61,19.6,12.5,11.33,20.74,472.94,515.7,42,18.75
+Gurugram,5239,224,47.68,98.34,-50.65,48.23,23.39,23.0,18.0,29.0,10,35,106.2,0.0,11.38,62.04,471.39,701.64,0,0.0
+Hyderabad,5061,224,49.65,101.8,-52.14,46.32,22.59,22.5,17.0,30.0,12,34,105.0,0.0,11.89,64.03,478.21,715.23,1,0.45

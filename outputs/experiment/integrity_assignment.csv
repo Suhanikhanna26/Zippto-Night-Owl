@@ -1,0 +1,2 @@
+exp_rows,exp_distinct_users,distinct_assigned_dates,unassigned_delivered_orders,mismatched_group_orders,free_grp_charged_fee,ctrl_grp_wrong_fee
+42000,42000,1,0,0,0,0

@@ -1,0 +1,16 @@
+scope,allocation_method,orders,avg_var_cm,avg_fixed_per_order,max_fixed_per_order,avg_cm_per_order,total_fixed_cost,total_cm_inr
+Bengaluru,Per city (baseline Q6),10070,49.39,51.16,51.16,-1.77,515200.0,-17815.72
+Bengaluru,Per store-night (cost_sheet.json),10070,49.39,51.16,95.83,-1.77,515200.0,-17815.72
+Bengaluru,Per city-hour (Rs 575/store-hr),10070,49.39,51.16,126.9,-1.77,515200.0,-17815.72
+Mumbai,Per city (baseline Q6),8973,48.01,57.42,57.42,-9.41,515200.0,-84421.58
+Mumbai,Per store-night (cost_sheet.json),8973,48.01,57.42,109.52,-9.41,515200.0,-84421.58
+Mumbai,Per city-hour (Rs 575/store-hr),8973,48.01,57.42,149.25,-9.41,515200.0,-84421.58
+Gurugram,Per city (baseline Q6),5239,47.68,98.34,98.34,-50.65,515200.0,-265379.95
+Gurugram,Per store-night (cost_sheet.json),5239,47.68,98.34,230.0,-50.65,515200.0,-265379.95
+Gurugram,Per city-hour (Rs 575/store-hr),5239,47.68,98.34,227.96,-50.65,515200.0,-265379.95
+Hyderabad,Per city (baseline Q6),5061,49.65,101.8,101.8,-52.14,515200.0,-263896.17
+Hyderabad,Per store-night (cost_sheet.json),5061,49.65,101.8,191.67,-52.14,515200.0,-263896.17
+Hyderabad,Per city-hour (Rs 575/store-hr),5061,49.65,101.8,247.69,-52.14,515200.0,-263896.17
+ALL CITIES,Per city (baseline Q6),29343,48.71,70.23,101.8,-21.52,2060800.0,-631513.43
+ALL CITIES,Per store-night (cost_sheet.json),29343,48.71,70.23,230.0,-21.52,2060800.0,-631513.43
+ALL CITIES,Per city-hour (Rs 575/store-hr),29343,48.71,70.23,247.69,-21.52,2060800.0,-631513.43

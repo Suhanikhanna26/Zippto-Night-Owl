@@ -1,0 +1,12 @@
+outcome,primary_family,test,mean_free,mean_control,diff,rel_lift_pct,se,ci_lo,ci_hi,stat,p_value,boot_ci_lo,boot_ci_hi,p_bonferroni_6,p_holm_6
+a) Night conversion (% users >=1 order),True,Two-proportion z-test,0.215281,0.21175,0.003531,1.667531,0.003999,-0.004307,0.011369,0.88292,0.377279,,,1.0,0.8255100000000001
+b1) Night orders per assigned user,True,Welch t-test + 2k bootstrap,0.746706,0.650129,0.096577,14.854998,0.01511,0.06696,0.126193,6.391414,0.0,0.06789,0.125157,0.0,0.0
+b2) Night orders per converting user*,False,Welch t-test (cond. on buying),3.468516,3.070267,0.398249,12.971169,0.035256,0.32914,0.467359,11.29595,0.0,,,,
+"c) Night AOV (Rs, clustered by user)",True,Cluster ratio z-test,475.535941,474.542722,0.993219,0.2093,2.653179,-4.207013,6.19345,0.37435,0.708144,,,1.0,0.8255100000000001
+d1) Night variable CM per assigned user (Rs),True,Welch t-test + 2k bootstrap,27.821053,40.29844,-12.477387,-30.962456,0.856143,-14.155448,-10.799325,-14.573952,0.0,-14.145545,-10.787495,0.0,0.0
+d2) Night variable CM after refunds per user (Rs),False,Welch t-test,25.70806,38.442173,-12.734112,-33.125371,0.822836,-14.346892,-11.121333,-15.475878,0.0,,,,
+"d3) Night total CM per user (after store cost, Rs)",False,Welch t-test (50/50 fc split),-21.017699,-8.998278,-12.019421,133.574679,0.856143,-13.697483,-10.34136,-14.039035,0.0,,,,
+e1) Day orders per assigned user,True,Welch t-test,3.453929,3.421299,0.03263,0.953728,0.029901,-0.025978,0.091237,1.091248,0.27517,,,1.0,0.8255100000000001
+e2) Day variable CM per assigned user (Rs),False,Welch t-test,336.549572,331.537216,5.012357,1.511853,3.102564,-1.068733,11.093446,1.615553,0.106199,,,,
+e3) Total (day+night) var CM per user (Rs),True,Welch t-test,364.370626,371.835655,-7.46503,-2.007615,3.217862,-13.772105,-1.157954,-2.319873,0.020353,,,0.122118,0.081412
+e4) Total (day+night) full CM per user (Rs),False,Welch t-test (50/50 fc split),315.531873,322.538937,-7.007064,-2.172471,3.217862,-13.31414,-0.699989,-2.177553,0.029445,,,,

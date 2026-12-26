@@ -1,0 +1,8 @@
+check,free_val,control_val,test,stat,p_value,smd,balanced
+"Sample Ratio (SRM: 21,098 vs 20,902)","21,098 (50.23%)","20,902 (49.77%)",Chi-square vs 50/50,0.9147,0.3389,,PASS
+City mix (4 cities),"{'Bengaluru': 7255, 'Gurugram': 3729, 'Hyderabad': 3727, 'Mumbai': 6387}","{'Bengaluru': 7119, 'Gurugram': 3798, 'Hyderabad': 3731, 'Mumbai': 6254}",Chi-square (df=3),2.4062,0.4925,,PASS
+Tenure (days since signup as of Sep 28),253.6172,256.5688,Welch t-test,-2.618,0.0088,-0.0256,CHECK
+Pre-launch orders per assigned user,3.4076,3.4141,Welch t-test,-0.2202,0.8257,-0.0021,PASS
+Pre-launch day orders per assigned user,3.4076,3.4141,Welch t-test,-0.2202,0.8257,-0.0021,PASS
+Pre-launch GMV per assigned user (Rs),1961.7794,1972.9106,Welch t-test,-0.6223,0.5337,-0.0061,PASS
+"Pre-launch AOV (Rs, clustered by user)",575.71,577.87,Cluster ratio z-test,-1.4836,0.1379,,PASS
