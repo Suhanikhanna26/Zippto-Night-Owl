@@ -3,11 +3,11 @@
 End-to-end data analysis of Zippto's midnight-to-4 AM grocery delivery launch (4 cities, 16 weeks, 340,249 raw order rows, 42,000-user free-delivery experiment).
 
 ## Key Links
+- **Live Dashboard (Vercel — instant, public, no login):** https://zippto-night-owl-vercelsite.vercel.app/
 - **GitHub Repository (Public):** https://github.com/Suhanikhanna26/Zippto-Night-Owl
 - **Full Report (PDF, public link):** https://github.com/Suhanikhanna26/Zippto-Night-Owl/blob/main/outputs/report.pdf *(Word doc: [`outputs/report.docx`](outputs/report.docx))*
 - **One-Page CFO Memo (PDF):** https://github.com/Suhanikhanna26/Zippto-Night-Owl/blob/main/outputs/cfo_memo.pdf
-- **SQL Queries (21 verified SQLite scripts):** https://github.com/Suhanikhanna26/Zippto-Night-Owl/tree/main/sql
-- **Live Dashboard (Streamlit Community Cloud, no login):** `[DEPLOY AT share.streamlit.io -> dashboard/app.py]`
+- **SQL Queries (22 verified SQLite scripts):** https://github.com/Suhanikhanna26/Zippto-Night-Owl/tree/main/sql
 - **Dataset (v1.1 zip — not committed here):** Download externally into `data_extracted/` to reproduce from raw CSVs
 
 ## Dashboard Preview (Christmas Year-End Review Theme)
@@ -36,6 +36,10 @@ End-to-end data analysis of Zippto's midnight-to-4 AM grocery delivery launch (4
 │   ├── q01.sql ... q12.sql     # The 12 business questions
 │   ├── ue_01 ... ue_07.sql     # Unit economics waterfalls & sensitivities
 │   └── exp_01 ... exp_02.sql   # Experiment user table & weekly novelty
+├── vercel_site/                # Zero-lag static Vercel dashboard (deployed live!)
+│   ├── index.html              # Christmas theme, live filters, 5 tabs, 49/49 checks
+│   ├── vercel.json
+│   └── data/cube.json          # Compact pre-aggregated analytics cube (304 KB)
 ├── dashboard/                  # Self-contained Streamlit Community Cloud app
 │   ├── .streamlit/config.toml  # Christmas red/white/gold base theme
 │   ├── app.py                  # 5 tabs, pure-CSS animations, 49/49 live checks

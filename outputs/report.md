@@ -3,7 +3,7 @@
 **Author:** Data Analyst Candidate  
 **Date:** 25 December 2026  
 **Dataset:** Zippto Night Owl v1.1 (340,249 raw order rows · 16 weeks: 3 Aug – 22 Nov 2026 IST · 4 cities · 42,000 experiment users)  
-**Interactive Dashboard:** `[DASHBOARD URL]` *(deploy from https://github.com/Suhanikhanna26/Zippto-Night-Owl → `dashboard/app.py`, Streamlit Community Cloud, public / no login)*  
+**Interactive Dashboard (Live, Public, No Login):** https://zippto-night-owl-vercelsite.vercel.app/ *(Vercel zero-lag edition; Streamlit source in `dashboard/app.py`)*  
 **Public Report PDF:** https://github.com/Suhanikhanna26/Zippto-Night-Owl/blob/main/outputs/report.pdf
 
 ---
@@ -159,7 +159,7 @@ All five SQL breakdowns (`sql/ue_01` … `ue_07`) reconcile exactly to the Q6 ni
 
 I built a self-contained Streamlit dashboard (`dashboard/app.py`, backed by a compact **10.44 MB** parquet fact table `dashboard/data/orders_fact.parquet` containing all 316,981 delivered orders) ready to deploy publicly to Streamlit Community Cloud without login.
 
-- **Live link:** `[DASHBOARD URL]`
+- **Live link:** https://zippto-night-owl-vercelsite.vercel.app/ *(zero-lag static Vercel build backed by 304 KB pre-aggregated `cube.json`; Streamlit source also in `dashboard/app.py`)*
 - **KPIs:** Delivered orders (with night share %), Gross GMV, Net GMV, AOV, Margin/Order (plus Var CM), Repeat Rate (2+/1+ in current filter), On-Time % *(with prominent 15-min vs 10-min SLA caveat)*, Refund Rate, Total CM.
 - **Filters:** Since launch / All 16 weeks toggle *(default = Since launch)*, City, Hour Band, Week, Experiment Group.
 - **Tabs:** (1) Overview, Waterfall, Night Margin Split, Fair SLA Toggle & Weekly Trends, (2) Drill-Down (City → Store → Hour), (3) Experiment Readout (Uncertainty Box, weekly lift CIs, novelty fade, outcomes table), (4) **Automated Reconciliation** (17 Q1–Q12 checks + 24 multi-filter SQL checks across Default, Night-only, and Bengaluru-only), (5) **Ask the Data** (safe, read-only SQLite chat/template engine powered by `orders_fact.parquet`, zero external APIs, with 8 verified example questions).
