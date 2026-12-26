@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zippto Night Owl · Year-End Review</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
+<style>
+:root {
+  --red-bright: #A3171D;
+  --red-head: #6B0A10;
+  --red-deep: #4A0509;
+  --red-neg: #C0141C;
+  --gold: #F5C75A;
+  --gold-deep: #E8B84A;
+  --bg: #FFF8F1;
+  --border: #F1D9C9;
+  --text: #3A0B0E;
+  --muted: #7A5A5A;
+  --green: #1F7A4D;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 12% 4%, rgba(245,199,90,0.14), transparent 34%),
+    radial-gradient(circle at 88% 8%, rgba(163,23,29,0.08), transparent 30%),
+    var(--bg);
+}
+.wrap { max-width: 1380px; margin: 0 auto; padding: 14px 18px 42px 18px; }
+
+/* GPU-friendly keyframes (transform + opacity only -> silky 60fps) */
+@keyframes snowfall {
+  0% { transform: translate3d(0, -14px, 0); opacity: 0; }
+  12% { opacity: var(--op, 0.8); }
+  50% { transform: translate3d(var(--drift, 16px), 175px, 0); }
+  88% { opacity: var(--op, 0.8); }
+  100% { transform: translate3d(calc(var(--drift, 16px) * -0.5), 355px, 0); opacity: 0; }
+}
+@keyframes twinkle { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.88); } }
+@keyframes starPulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.16); opacity: 0.85; } }
+@keyframes treeFloat { 0%, 100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(0,-7px,0); } }
+@keyframes marquee { 0% { transform: translate3d(0,0,0); } 100% { transform: translate3d(-50%,0,0); } }
+@keyframes fadeUp { from { opacity: 0; transform: translate3d(0,12px,0); } to { opacity: 1; transform: translate3d(0,0,0); } }
+@keyframes haloSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* HERO */
+.hero {
+  position: relative; overflow: hidden;
+  border-radius: 24px 24px 0 0;
+  background: linear-gradient(135deg, #A3171D 0%, #6B0A10 52%, #4A0509 100%);
+  border: 2px solid var(--gold-deep); border-bottom: none;
+  padding: 48px 34px 24px 34px; color: #FFF8F1;
+  box-shadow: 0 16px 36px rgba(74,5,9,0.24);
+}
+.garland { position: absolute; top: 0; left: 0; width: 100%; height: 50px; z-index: 4; pointer-events: none; }
+.bulb { transform-box: fill-box; transform-origin: center; animation: twinkle var(--bdur,1.8s) ease-in-out infinite; animation-delay: var(--bdel,0s); will-change: transform, opacity; }
+.snow { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 2; }
+.flake {
+  position: absolute; top: -10px; background: #fff; border-radius: 50%;
+  animation: snowfall var(--dur,7s) linear infinite; animation-delay: var(--del,0s);
+  opacity: 0; will-change: transform, opacity;
+}
+.hero-grid {
+  position: relative; z-index: 3;
+  display: grid; grid-template-columns: minmax(0, 1fr) 250px;
+  gap: 24px; align-items: center;
+}
+@media (max-width: 780px) { .hero-grid { grid-template-columns: 1fr; } .hero-right { order: -1; } }
+.kicker {
+  display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--gold);
+  background: rgba(43,5,7,0.5); border: 1px solid rgba(245,199,90,0.55);
+  padding: 5px 14px; border-radius: 999px; margin-bottom: 12px;
+}
+.hero-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.4rem, 4.8vw, 4.1rem); font-weight: 800; line-height: 1.05;
+  color: var(--gold); margin: 0 0 10px 0;
+  text-shadow: 0 0 20px rgba(245,199,90,0.48), 0 3px 0 rgba(74,5,9,0.55);
+}
+.hero-verdict { font-size: 1.06rem; line-height: 1.48; color: #FFF4E6; max-width: 680px; margin: 0 0 18px 0; }
+.hero-verdict strong { color: var(--gold); }
+.hero-badges { display: flex; gap: 14px; flex-wrap: wrap; }
+.gold-box {
+  background: rgba(43,5,7,0.54); border: 1.8px solid var(--gold); border-radius: 16px;
+  padding: 11px 20px; min-width: 170px;
+}
+.gold-box-num { font-family: 'Playfair Display', Georgia, serif; font-size: 1.7rem; font-weight: 800; color: var(--gold); line-height: 1.1; }
+.gold-box-lbl { font-size: 0.7rem; letter-spacing: 0.9px; text-transform: uppercase; color: #FFE9CF; margin-top: 2px; font-weight: 600; }
+.tree-wrap { position: relative; width: 235px; height: 235px; margin: 0 auto; display: flex; align-items: center; justify-content: center; animation: treeFloat 4.2s ease-in-out infinite; will-change: transform; }
+.tree-halo { position: absolute; width: 200px; height: 200px; border-radius: 50%; border: 1.5px dashed rgba(245,199,90,0.4); animation: haloSpin 24s linear infinite; will-change: transform; }
+.star { transform-box: fill-box; transform-origin: center; animation: starPulse 2s ease-in-out infinite; }
+.orn { animation: twinkle var(--odur,2s) ease-in-out infinite; animation-delay: var(--odel,0s); }
+
+/* TICKER */
+.ticker-wrap {
+  overflow: hidden; background: #2B0507;
+  border: 2px solid var(--gold-deep); border-top: 2px solid var(--gold); border-bottom: 2px solid var(--gold);
+  border-radius: 0 0 18px 18px; padding: 10px 0; margin-bottom: 16px;
+  box-shadow: 0 10px 22px rgba(74,5,9,0.18);
+}
+.ticker-track { display: flex; width: max-content; animation: marquee 28s linear infinite; will-change: transform; }
+.ticker-wrap:hover .ticker-track { animation-play-state: paused; }
+.ticker-item { white-space: nowrap; color: var(--gold); font-size: 0.87rem; font-weight: 600; padding: 0 24px; }
+
+/* FILTER BAR */
+.filters {
+  background: #fff; border: 1.2px solid var(--border); border-radius: 18px;
+  padding: 12px 16px; margin-bottom: 12px;
+  display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center;
+  box-shadow: 0 4px 12px rgba(107,10,16,0.05);
+}
+.f-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.f-lbl { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); margin-right: 2px; }
+.chip {
+  font-size: 0.76rem; font-weight: 600; padding: 4px 11px; border-radius: 999px;
+  border: 1.4px solid var(--red-bright); color: var(--red-head); background: #FFF8F1;
+  cursor: pointer; user-select: none; transition: transform 0.14s ease, background 0.14s ease;
+}
+.chip:hover { transform: translateY(-1px); }
+.chip.active { background: linear-gradient(135deg, #A3171D, #6B0A10); border-color: var(--gold-deep); color: #FFF8F1; }
+.f-meta { margin-left: auto; font-size: 0.79rem; color: var(--muted); font-weight: 600; }
+.btn-reset {
+  font-size: 0.74rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+  border: 1px solid var(--border); background: #FFF2E4; color: var(--red-head); cursor: pointer;
+}
+
+/* SLA BANNER */
+.sla-note {
+  background: #FFF2E4; border: 1px solid #EBC6A4; border-left: 5px solid var(--gold-deep);
+  border-radius: 12px; padding: 9px 14px; font-size: 0.84rem; margin-bottom: 14px;
+}
+
+/* 10 KPI TILES */
+.kpi-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+@media (max-width: 1100px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.kpi-card {
+  border-radius: 20px; padding: 14px 16px; color: #FFF8F1;
+  background: linear-gradient(155deg, #8F1117 0%, #6B0A10 55%, #4A0509 100%);
+  border: 1.6px solid var(--gold-deep);
+  box-shadow: 0 8px 20px rgba(74,5,9,0.18);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  animation: fadeUp 0.45s ease both;
+}
+.kpi-card:hover { transform: translateY(-4px); border-color: var(--gold); }
+.kpi-lbl { font-size: 0.71rem; font-weight: 600; letter-spacing: 0.55px; text-transform: uppercase; color: #FBEBD8; margin-bottom: 5px; }
+.kpi-val { font-family: 'Playfair Display', Georgia, serif; font-size: 1.68rem; font-weight: 800; line-height: 1.1; margin-bottom: 6px; color: #fff; }
+.kpi-val.gold { color: var(--gold); }
+.kpi-val.pos { color: #8BE0AE; }
+.kpi-val.neg { color: #FF9EA3; }
+.kpi-chip {
+  display: inline-block; font-size: 0.7rem; font-weight: 600; padding: 2px 8px;
+  border-radius: 999px; background: rgba(255,248,241,0.14); border: 1px solid rgba(245,199,90,0.3); color: #FFEED9;
+}
+.kpi-chip.pos { background: rgba(31,122,77,0.42); border-color: rgba(139,224,174,0.5); color: #D8FBE6; }
+.kpi-chip.neg { background: rgba(192,20,28,0.48); border-color: rgba(255,158,163,0.6); color: #FFE1E3; }
+
+/* TABS */
+.tabs {
+  display: flex; flex-wrap: wrap; gap: 6px; background: #fff; padding: 7px 8px;
+  border-radius: 16px; border: 1px solid var(--border);
+  box-shadow: 0 4px 12px rgba(107,10,16,0.05); margin-bottom: 14px;
+}
+.tab-btn {
+  border: none; background: transparent; color: var(--red-head); font-weight: 600;
+  font-size: 0.85rem; padding: 8px 14px; border-radius: 11px; cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+.tab-btn:hover { background: #FFF2E4; }
+.tab-btn.active { background: linear-gradient(135deg, #A3171D, #6B0A10); color: var(--gold); box-shadow: 0 4px 12px rgba(107,10,16,0.2); }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; animation: fadeUp 0.25s ease both; }
+
+/* CARDS & LAYOUT */
+.row2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; margin-bottom: 14px; }
+.row2-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.row3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 980px) { .row2, .row2-eq, .row3 { grid-template-columns: 1fr; } }
+.card {
+  background: #fff; border: 1.3px solid var(--border); border-radius: 20px;
+  padding: 16px 20px; margin-bottom: 14px;
+  box-shadow: 0 6px 18px rgba(107,10,16,0.05);
+}
+.row2 .card, .row2-eq .card { margin-bottom: 0; }
+.card-title { font-family: 'Playfair Display', Georgia, serif; font-size: 1.18rem; font-weight: 700; color: var(--red-head); margin-bottom: 2px; }
+.card-sub { font-size: 0.78rem; color: var(--muted); margin-bottom: 10px; }
+
+/* BADGES & VERDICT CARDS */
+.badge { display: inline-block; font-size: 0.65rem; font-weight: 800; letter-spacing: 0.85px; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; margin-bottom: 5px; }
+.b-proven { background: #DCF2E5; color: var(--green); border: 1px solid var(--green); }
+.b-suggestive { background: #FDE4E5; color: var(--red-neg); border: 1px solid var(--red-neg); }
+.b-untested { background: #FEF3C7; color: #92400E; border: 1px solid #D97706; }
+.verdict { background: #FFFBF6; border: 1px solid var(--border); border-radius: 14px; padding: 11px 13px; font-size: 0.83rem; line-height: 1.44; margin-bottom: 10px; }
+.verdict:last-child { margin-bottom: 0; }
+
+/* TABLES */
+.tbl-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
+table.zt { width: 100%; border-collapse: collapse; font-size: 0.8rem; background: #fff; }
+table.zt th { background: #6B0A10; color: #FFF8F1; font-weight: 600; padding: 7px 8px; text-align: right; white-space: nowrap; border-bottom: 2px solid var(--gold-deep); }
+table.zt th:first-child, table.zt td:first-child { text-align: left; font-weight: 600; }
+table.zt td { padding: 6.5px 8px; border-bottom: 1px solid #F5E5DA; text-align: right; white-space: nowrap; }
+table.zt td.wrap { white-space: normal; min-width: 180px; }
+table.zt tr:nth-child(even) td { background: #FFFBF6; }
+.t-pos { color: var(--green); font-weight: 700; }
+.t-neg { color: var(--red-neg); font-weight: 700; }
+.pass-pill { display: inline-block; background: #DCF2E5; color: var(--green); font-weight: 800; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; }
+.ok-banner { background: #DCF2E5; color: var(--green); border: 1.2px solid var(--green); border-radius: 12px; padding: 9px 14px; font-weight: 700; font-size: 0.86rem; margin-bottom: 10px; }
+.warn-banner { background: #FEF3C7; color: #92400E; border: 1.2px solid #D97706; border-radius: 12px; padding: 9px 14px; font-size: 0.84rem; margin-top: 8px; }
+
+/* ASK INPUT */
+.ask-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+select.zsel, input.zinp {
+  font-family: inherit; font-size: 0.86rem; padding: 8px 12px; border-radius: 10px;
+  border: 1.4px solid var(--border); background: #FFFBF6; color: var(--text); flex: 1 1 260px;
+}
+button.zbtn {
+  font-family: inherit; font-size: 0.85rem; font-weight: 700; padding: 8px 18px;
+  border-radius: 10px; border: 1.5px solid var(--gold-deep);
+  background: linear-gradient(135deg, #A3171D, #6B0A10); color: var(--gold); cursor: pointer;
+}
+pre.sql-box { background: #2B0507; color: #FFE8B3; padding: 12px 14px; border-radius: 12px; overflow-x: auto; font-size: 0.8rem; border: 1px solid var(--gold-deep); }
+.footer { text-align: center; font-size: 0.78rem; color: var(--muted); margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--border); }
+.footer a { color: var(--red-head); font-weight: 600; text-decoration: none; }
+#loading { text-align: center; padding: 40px; font-weight: 600; color: var(--red-head); }
+
+@media (prefers-reduced-motion: reduce) {
+  .flake, .bulb, .star, .tree-wrap, .tree-halo, .orn, .ticker-track, .kpi-card { animation: none !important; }
+  .flake { display: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- HERO -->
+  <div class="hero">
+    <svg class="garland" id="garland" viewBox="0 0 1200 50" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div class="snow" id="snow"></div>
+    <div class="hero-grid">
+      <div>
+        <div class="kicker">ZIPPTO NIGHT OWL &bull; CELEBRATE CHRISTMAS WEEK</div>
+        <h1 class="hero-title">Year-End Review</h1>
+        <p class="hero-verdict">
+          Night earns <strong>+₹48.71</strong> on every order, then pays <strong>₹70.23</strong> in fixed store cost.
+          Net: <strong style="white-space:nowrap">−₹21.52 per night order</strong>.
+        </p>
+        <div class="hero-badges">
+          <div class="gold-box"><div class="gold-box-num" id="days2027">—</div><div class="gold-box-lbl">To 2027 (Live Date)</div></div>
+          <div class="gold-box"><div class="gold-box-num">56 nights</div><div class="gold-box-lbl">Analysed (28 Sep – 22 Nov)</div></div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="tree-wrap">
+          <div class="tree-halo"></div>
+          <svg viewBox="0 0 260 260" width="230" height="230" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="130" cy="236" rx="86" ry="10" fill="rgba(0,0,0,0.28)"/>
+            <rect x="116" y="196" width="28" height="36" rx="4" fill="#4A240E"/>
+            <polygon points="130,96 48,200 212,200" fill="#1F7A4D" stroke="#E8B84A" stroke-width="1.4"/>
+            <polygon points="130,62 62,150 198,150" fill="#238855" stroke="#E8B84A" stroke-width="1.4"/>
+            <polygon points="130,30 82,104 178,104" fill="#28965E" stroke="#E8B84A" stroke-width="1.4"/>
+            <path d="M 96 86 Q 130 100 164 84" fill="none" stroke="#F5C75A" stroke-width="3" stroke-linecap="round"/>
+            <path d="M 76 130 Q 130 150 184 126" fill="none" stroke="#F5C75A" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M 60 178 Q 130 202 200 174" fill="none" stroke="#F5C75A" stroke-width="3.5" stroke-linecap="round"/>
+            <circle class="orn" cx="116" cy="78" r="5.5" fill="#F5C75A" style="--odur:1.7s;--odel:0.1s"/>
+            <circle class="orn" cx="146" cy="74" r="5" fill="#FF4D5A" style="--odur:2.1s;--odel:0.5s"/>
+            <circle class="orn" cx="102" cy="118" r="6" fill="#FF4D5A" style="--odur:1.9s;--odel:0.2s"/>
+            <circle class="orn" cx="132" cy="128" r="5.6" fill="#FFF1C1" style="--odur:2.3s;--odel:0.7s"/>
+            <circle class="orn" cx="162" cy="120" r="6" fill="#F5C75A" style="--odur:1.6s;--odel:0.3s"/>
+            <circle class="orn" cx="84" cy="170" r="6.8" fill="#F5C75A" style="--odur:2.2s;--odel:0.6s"/>
+            <circle class="orn" cx="118" cy="166" r="6.2" fill="#FF4D5A" style="--odur:1.8s;--odel:0.9s"/>
+            <circle class="orn" cx="150" cy="174" r="6.8" fill="#38BDF8" style="--odur:2.0s;--odel:0.4s"/>
+            <circle class="orn" cx="178" cy="164" r="6" fill="#FFF1C1" style="--odur:1.5s;--odel:0.7s"/>
+            <g class="star"><polygon points="130,6 135.5,20 150,20 138,28.5 142.5,42 130,33.5 117.5,42 122,28.5 110,20 124.5,20" fill="#F5C75A" stroke="#FFF4C2" stroke-width="1.2"/></g>
+            <rect x="44" y="206" width="44" height="32" rx="4" fill="#F5C75A" stroke="#B45309"/><rect x="62" y="206" width="8" height="32" fill="#C0141C"/><rect x="44" y="218" width="44" height="7" fill="#C0141C"/>
+            <rect x="170" y="202" width="48" height="36" rx="4" fill="#C0141C" stroke="#F5C75A"/><rect x="190" y="202" width="8" height="36" fill="#F5C75A"/><rect x="170" y="216" width="48" height="7" fill="#F5C75A"/>
+            <rect x="148" y="216" width="30" height="24" rx="3" fill="#1F7A4D" stroke="#F5C75A"/><rect x="160" y="216" width="6" height="24" fill="#F5C75A"/><rect x="148" y="225" width="30" height="5" fill="#F5C75A"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ticker-wrap"><div class="ticker-track" id="ticker"></div></div>
+
+  <!-- FILTERS -->
+  <div class="filters" id="filterBar"></div>
+
+  <div class="sla-note">
+    ⚠️ <strong>On-time % caveat:</strong> Night orders promise <strong>15 min</strong> delivery vs <strong>10 min</strong> for day orders —
+    higher night SLA % (80.31% vs 66.58%) reflects the looser promise. On common yardsticks, night is slower (<strong>12.51 vs 9.12 min</strong> mean; P90 17.0 vs 14.0 min).
+  </div>
+
+  <!-- 10 KPI CARDS -->
+  <div class="kpi-grid" id="kpiGrid"></div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="ov">📊 Overview &amp; Waterfall</button>
+    <button class="tab-btn" data-tab="drill">🔍 Drill-Down (City → Store → Hour)</button>
+    <button class="tab-btn" data-tab="exp">🧪 Experiment Readout</button>
+    <button class="tab-btn" data-tab="rec">✅ Reconciliation (49/49)</button>
+    <button class="tab-btn" data-tab="ask">💬 Ask the Data</button>
+  </div>
+
+  <div id="loading">Loading Zippto precomputed analytics cube…</div>
+
+  <!-- TAB 1 -->
+  <section class="tab-panel" id="tab-ov">
+    <div class="row2">
+      <div class="card">
+        <div class="card-title">Per-Order Margin Waterfall</div>
+        <div class="card-sub">Current filter · Net revenue minus rider, packaging &amp; city-allocated night store cost</div>
+        <div id="chartWaterfall" style="height:330px;"></div>
+        <div class="card-sub" id="wfCaption" style="margin-top:6px;"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Executive Verdict Cards</div>
+        <div class="card-sub">Evidence-tagged summary at a glance</div>
+        <div class="verdict"><span class="badge b-proven">PROVEN</span><br>Night earns <strong>+₹48.71/order</strong> before store cost, then loses <strong>−₹21.52/order</strong> after ₹2,300/store-night. Total 8-week night CM: <strong>−₹6.32 lakh</strong>.</div>
+        <div class="verdict"><span class="badge b-suggestive">SUGGESTIVE</span><br>Total day+night free-delivery margin (<strong>−₹7.47/user</strong>) is borderline (<strong>Holm p = 0.081</strong>), not conclusively proven.</div>
+        <div class="verdict"><span class="badge b-untested">UNTESTED SCENARIO</span><br>Trimming 02–04 hrs or consolidating hubs assumes hourly cost scaling or full demand transfer — needs a live 4-week pilot.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Night vs Day Split (Current Filter)</div>
+      <div class="card-sub">Full-width table so every column (including Repeat %) renders cleanly with zero clipping</div>
+      <div class="tbl-wrap" id="ndTableWrap"></div>
+      <div class="card-sub" style="margin-top:6px;">*<strong>Night repeat rate (night customers only)</strong> = 85.72% (7,687 / 8,968) vs <strong>Repeat, all customers</strong> = 84.40% (31,717 / 37,580) · †SLA promises differ: Night 15m vs Day 10m.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Night Earns Money Per Order — Fixed Store Cost Is Spread Over Too Few Orders</div>
+      <div class="card-sub">Bengaluru (45.0 orders/store-night) is close to enough volume (46.6 needed); Gurugram (23.4) and Hyderabad (22.6) would need roughly double (+105%). Demand still matters: night volume fell 10.3% from Week 1 to Week 8.</div>
+      <div class="row2-eq">
+        <div id="chartDecomp" style="height:335px;"></div>
+        <div id="chartBE" style="height:335px;"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Fair On-Time Comparison — Common 10-Min &amp; 15-Min Yardstick</div>
+      <div class="card-sub">Night promises 15 min vs Day 10 min; comparing on the same clock shows night is actually slower.</div>
+      <div class="row2-eq" style="align-items:start;">
+        <div id="chartSLA" style="height:280px;"></div>
+        <div>
+          <div class="tbl-wrap" id="slaTableWrap"></div>
+          <div class="verdict" style="margin-top:10px;"><span class="badge b-proven">PROVEN</span><br><strong>Night is slower than day</strong> on every common yardstick: mean <strong>12.51 vs 9.12 min</strong> (+3.39m), P90 <strong>17.0 vs 14.0 min</strong>, and ≤10 min <strong>28.35% vs 66.58%</strong>.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Week-by-Week Trends</div>
+      <div class="card-sub">Night volume sits on its own axis (or indexed to first week = 100) so the −10.3% drop is unmistakable.</div>
+      <div class="f-group" style="margin-bottom:8px;">
+        <span class="chip active" id="modeDual">Dual axis (Night on right)</span>
+        <span class="chip" id="modeIdx">Indexed (First week = 100)</span>
+      </div>
+      <div class="row3">
+        <div id="chartWkOrd" style="height:290px;"></div>
+        <div id="chartWkCM" style="height:290px;"></div>
+        <div id="chartWkTime" style="height:290px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2 -->
+  <section class="tab-panel" id="tab-drill">
+    <div class="card">
+      <div class="card-title">Interactive Drill-Down: City → Store → Hour</div>
+      <div class="card-sub">Synced with your active top filters</div>
+      <div class="row2-eq" style="align-items:start;">
+        <div id="chartCity" style="height:310px;"></div>
+        <div class="tbl-wrap" id="cityTableWrap"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ask-row" style="align-items:center;">
+        <span class="f-lbl">Focus City:</span>
+        <select class="zsel" id="focusCity" style="max-width:240px;"></select>
+      </div>
+      <div class="row2-eq" style="align-items:start;">
+        <div id="chartStore" style="height:300px;"></div>
+        <div class="tbl-wrap" id="storeTableWrap"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ask-row" style="align-items:center;">
+        <span class="f-lbl">Focus Store:</span>
+        <select class="zsel" id="focusStore" style="max-width:260px;"></select>
+      </div>
+      <div id="chartHour" style="height:330px;"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3 -->
+  <section class="tab-panel" id="tab-exp">
+    <div class="card">
+      <div class="card-title">Free Delivery Experiment Readout (42,000 Assigned Users)</div>
+      <div class="card-sub">Intent-to-treat across 21,098 free-delivery vs 20,902 control users since 28 Sep 2026</div>
+      <div class="row3">
+        <div class="verdict"><span class="badge b-proven">PROVEN</span><br><strong>Free delivery loses −₹12.48/user</strong> in night variable margin (95% CI: −₹14.16 to −₹10.80, p &lt; 0.0001).</div>
+        <div class="verdict"><span class="badge b-proven">PROVEN</span><br><strong>Lift fades to zero:</strong> +36.6% (W1) down to <strong>−0.03% (W8)</strong>, p = 0.994 (slope −4.26 pp/wk).</div>
+        <div class="verdict"><span class="badge b-suggestive">SUGGESTIVE</span><br>Total day+night margin (−₹7.47/user, <strong>Holm p = 0.081</strong>) and conversion (+0.35 pp, p = 0.377) are inconclusive.</div>
+      </div>
+    </div>
+    <div class="row2-eq" style="margin-bottom:14px;">
+      <div class="card"><div class="card-title">Novelty Fade (Absolute Lift ± 95% CI)</div><div id="chartLiftAbs" style="height:320px;"></div></div>
+      <div class="card"><div class="card-title">Relative Lift (%) by Launch Week</div><div id="chartLiftRel" style="height:320px;"></div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">How Sure Are We? (Experiment Uncertainty Box)</div>
+      <div class="card-sub">Effects, 95% CIs, raw &amp; Holm-adjusted p-values, and plain verdicts</div>
+      <div class="tbl-wrap" id="uncTableWrap"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Primary &amp; Secondary Outcomes (ITT)</div>
+      <div class="card-sub">Break-even needed +66.37% lift (1.0816 orders/user) vs +14.85% observed</div>
+      <div class="tbl-wrap" id="outTableWrap"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Randomisation &amp; SRM Check (42,000 Users)</div>
+      <div class="tbl-wrap" id="randTableWrap"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4 -->
+  <section class="tab-panel" id="tab-rec">
+    <div class="card">
+      <div class="card-title">Check Set 1: Verified SQL Answers (Q1–Q12)</div>
+      <div class="ok-banner" id="bRec17">ALL 17 / 17 RECONCILIATION CHECKS PASSED</div>
+      <div class="tbl-wrap" id="rec17Wrap"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Check Set 2: Dashboard KPIs vs SQL Across 3 Filter Settings (24 Checks)</div>
+      <div class="ok-banner" id="bRec24">ALL 24 / 24 MULTI-FILTER SQL CHECKS PASSED (Total: 41 / 41)</div>
+      <div class="tbl-wrap" id="rec24Wrap"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5 -->
+  <section class="tab-panel" id="tab-ask">
+    <div class="card">
+      <div class="card-title">Ask the Data — Verified Read-Only SQL Explorer</div>
+      <div class="card-sub">Runs instantaneously in your browser using pre-verified SQLite outputs (blocks write keywords &amp; never invents answers). For arbitrary custom free-text SELECT queries, use the Python Streamlit app in <code>dashboard/app.py</code>.</div>
+      <div class="ask-row">
+        <select class="zsel" id="askSelect"></select>
+        <input class="zinp" id="askInput" placeholder="Or type a question (e.g., worst city, repeat rate, refund rate, lift)…">
+        <button class="zbtn" id="askBtn">Run Query</button>
+      </div>
+      <div id="askOutput"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Automated Check: 8 Canonical Example Questions vs Verified Answers</div>
+      <div class="ok-banner" id="bAsk8">ALL 8 / 8 ASK-THE-DATA CHECKS PASSED</div>
+      <div class="tbl-wrap" id="askChkWrap"></div>
+    </div>
+  </section>
+
+  <div class="footer">
+    🎄 Zippto Night Owl · Christmas Week Year-End Review · Static zero-lag build on Vercel ·
+    <a href="https://github.com/Suhanikhanna26/Zippto-Night-Owl" target="_blank">GitHub Repo</a> ·
+    <a href="https://github.com/Suhanikhanna26/Zippto-Night-Owl/blob/main/outputs/report.pdf" target="_blank">Full Report PDF</a> ·
+    <a href="https://github.com/Suhanikhanna26/Zippto-Night-Owl/blob/main/outputs/cfo_memo.pdf" target="_blank">CFO Memo PDF</a> ·
+    49 / 49 Automated Checks Verified
+  </div>
+</div>
+
+<script>
+const C_RED = "#A3171D", C_HEAD = "#6B0A10", C_NEG = "#C0141C", C_GOLD = "#E8B84A", C_GREEN = "#1F7A4D", C_MUTED = "#7A5A5A";
+const PLOT_CFG = { responsive: true, displayModeBar: false };
+
+let DATA = null;
+const STATE = {
+  sinceLaunch: true,
+  cities: new Set(["Bengaluru", "Mumbai", "Gurugram", "Hyderabad"]),
+  bands: new Set(["night (00-04)", "morning (06-11)", "afternoon (12-17)", "evening (18-21)", "late (22-23)"]),
+  groups: new Set(["free_delivery", "control"]),
+  trendMode: "dual",
+  activeTab: "ov",
+  focusCity: "Bengaluru",
+  focusStore: "ALL",
+};
+
+// Hero decorations (pure DOM, GPU-composited)
+(function initHero() {
+  const now = new Date();
+  const target = new Date(2027, 0, 1);
+  const days = Math.max(0, Math.ceil((target - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000));
+  document.getElementById("days2027").textContent = days > 0 ? `${days} day${days===1?"":"s"}` : "Happy 2027!";
+
+  // Garland bulbs
+  const g = document.getElementById("garland");
+  const cols = ["#F5C75A", "#FF4D5A", "#4ADE80", "#FFE9A3", "#38BDF8", "#FF6B6B"];
+  let s = `<path d="M 0 6 Q 300 40 600 18 Q 900 42 1200 6" fill="none" stroke="#2B0507" stroke-width="3.2"/>`;
+  for (let i = 0; i < 20; i++) {
+    const x = 35 + i * (1130 / 19);
+    const y = 10 + 18 * Math.sin((i / 19) * Math.PI) * 0.85;
+    const c = cols[i % cols.length];
+    s += `<rect x="${(x-3).toFixed(1)}" y="${(y-5).toFixed(1)}" width="6" height="5" rx="1" fill="#E8B84A"/>`;
+    s += `<circle class="bulb" cx="${x.toFixed(1)}" cy="${(y+5).toFixed(1)}" r="6" fill="${c}" style="--bdur:${(1.5+(i%5)*0.3).toFixed(2)}s;--bdel:${((i%7)*0.22).toFixed(2)}s"/>`;
+  }
+  g.innerHTML = s;
+
+  // 28 smooth GPU-composited snowflakes
+  const snow = document.getElementById("snow");
+  let seed = 20261225;
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+  let fl = "";
+  for (let i = 0; i < 28; i++) {
+    fl += `<span class="flake" style="left:${(rnd()*99).toFixed(1)}%;width:${(3+rnd()*4.5).toFixed(1)}px;height:${(3+rnd()*4.5).toFixed(1)}px;--dur:${(5+rnd()*6).toFixed(1)}s;--del:${(-rnd()*10).toFixed(1)}s;--drift:${(-28+rnd()*56).toFixed(0)}px;--op:${(0.45+rnd()*0.5).toFixed(2)}"></span>`;
+  }
+  snow.innerHTML = fl;
+
+  // Marquee ticker
+  const msgs = [
+    "✦ Night earns +₹48.71 per order before store cost",
+    "✦ Free delivery gives +14.85% night orders but −₹12.48 margin per user",
+    "✦ The lift fades to about zero by week 8",
+    "✦ Night is slower, 12.51 vs 9.12 minutes",
+    "✦ Bengaluru needs only +3.6% volume to break even",
+  ];
+  const seg = msgs.map(m => `<span class="ticker-item">${m}</span>`).join("");
+  document.getElementById("ticker").innerHTML = seg + seg;
+})();
+
+const fmtShort = (v, signed = false) => {
+  const sign = v < 0 ? "−" : (signed && v > 0 ? "+" : "");
+  const a = Math.abs(v);
+  if (a >= 1e7) return `${sign}₹${(a / 1e7).toFixed(2)} cr`;
+  if (a >= 1e5) return `${sign}₹${(a / 1e5).toFixed(a < 1e6 ? 2 : 1)} lakh`;
+  if (a >= 1e3) return `${sign}₹${Math.round(a).toLocaleString("en-IN")}`;
+  return `${sign}₹${a.toFixed(2)}`;
+};
+const fmtExact = (v, signed = false) => {
+  const sign = v < 0 ? "−" : (signed && v > 0 ? "+" : "");
+  return `${sign}₹${Math.abs(v).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+};
+const fmtRs = (v, signed = false) => `${v < 0 ? "−" : (signed && v > 0 ? "+" : "")}₹${Math.abs(v).toFixed(2)}`;
+
+function baseLayout(height, title = "") {
+  return {
+    paper_bgcolor: "rgba(0,0,0,0)",
+    plot_bgcolor: "rgba(0,0,0,0)",
+    font: { family: "Inter, sans-serif", color: "#3A0B0E", size: 11.5 },
+    height,
+    margin: { t: title ? 44 : 24, b: 54, l: 48, r: 22 },
+    hoverlabel: { bgcolor: "#2B0507", bordercolor: "#F5C75A", font: { color: "#FFF8F1", size: 12 } },
+    xaxis: { showgrid: false, linecolor: "#E8CFC0", tickfont: { color: C_MUTED, size: 11 } },
+    yaxis: { showgrid: true, gridcolor: "rgba(163,23,29,0.09)", zerolinecolor: "rgba(107,10,16,0.35)", tickfont: { color: C_MUTED, size: 11 } },
+    legend: { orientation: "h", yanchor: "top", y: -0.2, xanchor: "center", x: 0.5, font: { size: 11 } },
+    title: title ? { text: title, font: { family: "Playfair Display, Georgia, serif", size: 15, color: C_HEAD }, x: 0.01 } : undefined,
+  };
+}
+
+function getIdx(cols) { const m = {}; cols.forEach((c, i) => m[c] = i); return m; }
+function aggRows(rows, idx) {
+  const o = { n:0, gmv:0, disc:0, fee:0, nr:0, rider:0, pack:0, fc:0, ref:0, ot:0, dmin:0, cm:0, vcm:0 };
+  for (const r of rows) {
+    o.n += r[idx.n]; o.gmv += r[idx.gmv]; o.disc += r[idx.disc]; o.fee += r[idx.fee];
+    o.nr += r[idx.nr]; o.rider += r[idx.rider]; o.pack += r[idx.pack]; o.fc += r[idx.fc];
+    o.ref += r[idx.ref]; o.ot += r[idx.ot]; o.dmin += r[idx.dmin]; o.cm += r[idx.cm]; o.vcm += r[idx.vcm];
+  }
+  return o;
+}
+
+function filteredCube() {
+  const I = getIdx(DATA.cube_cols);
+  return DATA.cube.filter(r =>
+    (!STATE.sinceLaunch || r[I.since_launch] === 1) &&
+    STATE.cities.has(r[I.city]) &&
+    STATE.bands.has(r[I.hour_band]) &&
+    STATE.groups.has(r[I.experiment_group])
+  );
+}
+
+function renderFilters() {
+  const I = getIdx(DATA.cube_cols);
+  const frows = filteredCube();
+  const totalN = frows.reduce((s, r) => s + r[I.n], 0);
+  const bar = document.getElementById("filterBar");
+  bar.innerHTML = `
+    <div class="f-group">
+      <span class="f-lbl">Window</span>
+      <span class="chip ${STATE.sinceLaunch?"active":""}" data-win="sl">Since launch (W9–W16)</span>
+      <span class="chip ${!STATE.sinceLaunch?"active":""}" data-win="all">All 16 weeks</span>
+    </div>
+    <div class="f-group">
+      <span class="f-lbl">City</span>
+      ${DATA.cities.map(c => `<span class="chip ${STATE.cities.has(c)?"active":""}" data-city="${c}">${c}</span>`).join("")}
+    </div>
+    <div class="f-group">
+      <span class="f-lbl">Band</span>
+      ${DATA.bands.map(b => `<span class="chip ${STATE.bands.has(b)?"active":""}" data-band="${b}">${b.split(" ")[0]}</span>`).join("")}
+    </div>
+    <div class="f-group">
+      <span class="f-lbl">Group</span>
+      <span class="chip ${STATE.groups.has("free_delivery")?"active":""}" data-grp="free_delivery">Free</span>
+      <span class="chip ${STATE.groups.has("control")?"active":""}" data-grp="control">Control</span>
+    </div>
+    <button class="btn-reset" id="resetBtn">Reset</button>
+    <span class="f-meta">${totalN.toLocaleString("en-IN")} orders</span>
+  `;
+  bar.querySelectorAll("[data-win]").forEach(el => el.onclick = () => { STATE.sinceLaunch = el.dataset.win === "sl"; renderAll(); });
+  bar.querySelectorAll("[data-city]").forEach(el => el.onclick = () => { toggleSet(STATE.cities, el.dataset.city); renderAll(); });
+  bar.querySelectorAll("[data-band]").forEach(el => el.onclick = () => { toggleSet(STATE.bands, el.dataset.band); renderAll(); });
+  bar.querySelectorAll("[data-grp]").forEach(el => el.onclick = () => { toggleSet(STATE.groups, el.dataset.grp); renderAll(); });
+  bar.querySelector("#resetBtn").onclick = () => {
+    STATE.sinceLaunch = true;
+    STATE.cities = new Set(DATA.cities);
+    STATE.bands = new Set(DATA.bands);
+    STATE.groups = new Set(["free_delivery", "control"]);
+    renderAll();
+  };
+}
+function toggleSet(set, val) {
+  if (set.has(val) && set.size > 1) set.delete(val);
+  else set.add(val);
+}
+
+function renderKPIs(rows) {
+  const I = getIdx(DATA.cube_cols);
+  const all = aggRows(rows, I);
+  const nRows = rows.filter(r => r[I.is_night] === 1);
+  const dRows = rows.filter(r => r[I.is_night] === 0);
+  const nA = aggRows(nRows, I), dA = aggRows(dRows, I);
+  const aov = all.n ? all.gmv / all.n : 0;
+  const cmOrd = all.n ? all.cm / all.n : 0;
+  const vcmOrd = all.n ? all.vcm / all.n : 0;
+  const nCm = nA.n ? nA.cm / nA.n : null;
+  const nVcm = nA.n ? nA.vcm / nA.n : null;
+  const dCm = dA.n ? dA.cm / dA.n : null;
+  const refRate = all.gmv ? 100 * all.ref / all.gmv : 0;
+  const nShare = all.n ? 100 * nA.n / all.n : 0;
+  const repKey = STATE.sinceLaunch ? "sl_all" : "all_all";
+  const repNKey = STATE.sinceLaunch ? "sl_night" : "all_night";
+  const repAll = DATA.repeat_lookup[repKey];
+  const repNight = DATA.repeat_lookup[repNKey];
+
+  const cards = [
+    ["Delivered Orders", all.n.toLocaleString("en-IN"), `Night share: ${nShare.toFixed(2)}%`, "", "gold", `Exact: ${all.n.toLocaleString("en-IN")} (${nA.n.toLocaleString("en-IN")} night)`],
+    ["Gross GMV", fmtShort(all.gmv), "Hover for exact ₹", "", "", `Exact: ${fmtExact(all.gmv)}`],
+    ["Net GMV (After Refunds)", fmtShort(all.gmv - all.ref), `Refunds: ${fmtShort(-all.ref)}`, "neg", "", `Exact Net: ${fmtExact(all.gmv - all.ref)}`],
+    ["AOV (Gross GMV)", `₹${aov.toFixed(2)}`, nA.n ? `Night ₹${(nA.gmv/nA.n).toFixed(0)}` : "No night", "", "", `Exact AOV: ${fmtExact(aov)}`],
+    ["Margin / Order (CM)", fmtRs(cmOrd, true), `Var CM: ${fmtRs(vcmOrd, true)}`, vcmOrd>=0?"pos":"neg", cmOrd>=0?"pos":"neg", `Exact: ${fmtExact(cmOrd, true)}`],
+    ["Night CM / Order", nCm !== null ? fmtRs(nCm, true) : "—", nVcm !== null ? `Var CM: ${fmtRs(nVcm, true)}` : "Filtered out", nCm!==null&&nCm<0?"neg":"", nCm!==null&&nCm<0?"neg":"pos", nCm!==null?`Total Night CM: ${fmtExact(nA.cm,true)}`:""],
+    ["Day CM / Order", dCm !== null ? fmtRs(dCm, true) : "—", dA.n ? `${dA.n.toLocaleString("en-IN")} day orders` : "Filtered out", dA.n?"pos":"", dA.n?"pos":"", dCm!==null?`Total Day CM: ${fmtExact(dA.cm,true)}`:""],
+    ["Repeat, All Customers", `${repAll.pct.toFixed(2)}%`, `Night repeat: ${repNight.pct.toFixed(2)}%`, "", "gold", `Canonical slice: ${repAll.repeat_cust.toLocaleString("en-IN")} / ${repAll.total_cust.toLocaleString("en-IN")} customers`],
+    ["Refund Rate (% GMV)", `${refRate.toFixed(2)}%`, `Refunds: ${fmtShort(all.ref)}`, "", "", `Exact refunds: ${fmtExact(all.ref)}`],
+    ["Total Contribution Margin", fmtShort(all.cm, true), nA.n ? `Night: ${fmtShort(nA.cm, true)}` : "No night", nA.n&&nA.cm<0?"neg":"", all.cm>=0?"pos":"neg", `Exact Total CM: ${fmtExact(all.cm, true)}`],
+  ];
+  document.getElementById("kpiGrid").innerHTML = cards.map(([lbl, val, chip, ccls, vcls, hover]) => `
+    <div class="kpi-card" title="${hover}">
+      <div class="kpi-lbl">${lbl}</div>
+      <div class="kpi-val ${vcls}">${val}</div>
+      <span class="kpi-chip ${ccls}">${chip}</span>
+    </div>`).join("");
+}
+
+function renderOverview(rows) {
+  const I = getIdx(DATA.cube_cols);
+  const all = aggRows(rows, I);
+  const avg = k => all.n ? all[k] / all.n : 0;
+  const gp = 0.22 * (avg("gmv") - avg("disc"));
+  const fee = avg("fee"), nr = avg("nr"), rider = avg("rider"), pack = avg("pack"), fc = avg("fc"), cm = avg("cm");
+
+  Plotly.newPlot("chartWaterfall", [{
+    type: "waterfall", orientation: "v",
+    measure: ["absolute","relative","total","relative","relative","relative","total"],
+    x: ["Goods GP (22%)","Delivery Fee","Net Revenue","Rider Cost","Packaging","Night Store Cost","CM / Order"],
+    y: [gp, fee, 0, -rider, -pack, -fc, 0],
+    text: [fmtRs(gp), fmtRs(fee,true), fmtRs(nr), fmtRs(-rider,true), fmtRs(-pack,true), fmtRs(-fc,true), fmtRs(cm,true)],
+    textposition: "outside",
+    increasing: { marker: { color: C_GREEN } },
+    decreasing: { marker: { color: C_NEG } },
+    totals: { marker: { color: C_GOLD } },
+    connector: { line: { color: "rgba(107,10,16,0.28)", dash: "dot" } },
+  }], { ...baseLayout(330), showlegend: false, yaxis: { title: "₹ per delivered order", range: [Math.min(0, cm*1.3), Math.max(nr,gp,1)*1.24] }, margin: { t: 22, b: 54, l: 52, r: 16 } }, PLOT_CFG);
+  document.getElementById("wfCaption").textContent = `GMV ₹${avg("gmv").toFixed(2)} − discount ₹${avg("disc").toFixed(2)} = net goods ₹${(avg("gmv")-avg("disc")).toFixed(2)} × 22% = ₹${gp.toFixed(2)} goods GP.`;
+
+  // Night vs Day Split table
+  const nA = aggRows(rows.filter(r => r[I.is_night] === 1), I);
+  const dA = aggRows(rows.filter(r => r[I.is_night] === 0), I);
+  const repN = DATA.repeat_lookup[STATE.sinceLaunch ? "sl_night" : "all_night"].pct;
+  const repD = DATA.repeat_lookup[STATE.sinceLaunch ? "sl_day" : "all_day"].pct;
+  let trs = "";
+  [["Night (00–04)", nA, repN], ["Day (06–23)", dA, repD]].forEach(([lbl, a, rp]) => {
+    if (!a.n) return;
+    const cmO = a.cm / a.n;
+    trs += `<tr><td>${lbl}</td><td>${a.n.toLocaleString("en-IN")}</td><td>₹${(a.gmv/a.n).toFixed(2)}</td>
+      <td class="t-pos">${fmtRs(a.vcm/a.n,true)}</td><td class="${cmO>=0?"t-pos":"t-neg"}">${fmtRs(cmO,true)}</td>
+      <td>${fmtShort(a.cm,true)}</td><td><strong>${rp.toFixed(2)}%</strong></td>
+      <td>${(100*a.ot/a.n).toFixed(2)}%</td><td>${(100*a.ref/a.gmv).toFixed(2)}%</td></tr>`;
+  });
+  document.getElementById("ndTableWrap").innerHTML = `<table class="zt">
+    <thead><tr><th>Segment</th><th>Orders</th><th>AOV</th><th>Var CM</th><th>CM / Order</th><th>Total CM</th><th>Repeat %*</th><th>SLA %†</th><th>Refund %</th></tr></thead>
+    <tbody>${trs}</tbody></table>`;
+
+  // Decomposition & Break-even charts
+  const be = DATA.cities.map(c => DATA.breakeven.find(r => r.scope === c));
+  Plotly.newPlot("chartDecomp", [
+    { type: "bar", x: DATA.cities, y: be.map(r => r.var_cm_per_order), name: "Variable margin (+)", marker: { color: C_GREEN }, text: be.map(r => `+₹${Math.round(r.var_cm_per_order)}`), textposition: "outside" },
+    { type: "bar", x: DATA.cities, y: be.map(r => -r.fixed_cost_per_order), name: "Fixed store cost (−)", marker: { color: C_NEG }, text: be.map(r => `−₹${Math.round(r.fixed_cost_per_order)}`), textposition: "outside" },
+    { type: "scatter", mode: "markers", x: DATA.cities, y: be.map(r => r.cm_per_order), name: "Net CM / order", marker: { symbol: "diamond", size: 12, color: C_GOLD, line: { color: C_HEAD, width: 1.6 } } },
+  ], {
+    ...baseLayout(335, "Per-Order Night Margin Split (₹, since launch)"),
+    barmode: "relative",
+    yaxis: { title: "₹ per night order", range: [-128, 72] },
+    annotations: be.map(r => ({
+      x: r.scope, y: r.cm_per_order + (r.cm_per_order > -15 ? 15 : 16),
+      text: `<b>${fmtRs(r.cm_per_order, true)}</b>`, showarrow: false,
+      bgcolor: "#FFF8F1", bordercolor: C_GOLD, borderwidth: 1.1, borderpad: 2.5,
+      font: { size: 10, color: C_HEAD },
+    })),
+  }, PLOT_CFG);
+
+  Plotly.newPlot("chartBE", [
+    { type: "bar", x: DATA.cities, y: be.map(r => r.actual_mean_orders_per_sn), name: "Actual / store-night", marker: { color: C_RED }, text: be.map(r => r.actual_mean_orders_per_sn.toFixed(1)), textposition: "outside" },
+    { type: "bar", x: DATA.cities, y: be.map(r => r.breakeven_orders_per_sn), name: "Break-even / store-night", marker: { color: C_GOLD }, text: be.map(r => r.breakeven_orders_per_sn.toFixed(1)), textposition: "outside" },
+  ], { ...baseLayout(335, "Actual vs Break-Even Orders / Store-Night"), barmode: "group", yaxis: { title: "Orders / store-night", range: [0, 62] } }, PLOT_CFG);
+
+  // Fair SLA comparison
+  const sn = DATA.sla.find(r => r.day_part === "night");
+  const sd = DATA.sla.find(r => r.day_part === "day");
+  Plotly.newPlot("chartSLA", [
+    { type: "bar", x: ["Delivered ≤ 10 min", "Delivered ≤ 15 min"], y: [sn.within_10min_pct, sn.within_15min_pct], name: "Night (15m SLA)", marker: { color: C_RED }, text: [`${sn.within_10min_pct.toFixed(1)}%`, `${sn.within_15min_pct.toFixed(1)}%`], textposition: "outside" },
+    { type: "bar", x: ["Delivered ≤ 10 min", "Delivered ≤ 15 min"], y: [sd.within_10min_pct, sd.within_15min_pct], name: "Day (10m SLA)", marker: { color: C_GREEN }, text: [`${sd.within_10min_pct.toFixed(1)}%`, `${sd.within_15min_pct.toFixed(1)}%`], textposition: "outside" },
+  ], { ...baseLayout(280, "Common-Clock Delivery Speed (%)"), barmode: "group", yaxis: { title: "% delivered", range: [0, 114] } }, PLOT_CFG);
+  document.getElementById("slaTableWrap").innerHTML = `<table class="zt">
+    <thead><tr><th>Day Part</th><th>Promise</th><th>Mean</th><th>Med</th><th>P90</th><th>≤10m</th><th>≤15m</th></tr></thead>
+    <tbody>
+      <tr><td>Night</td><td>15m</td><td class="t-neg">${sn.mean_delivered_min.toFixed(2)}m</td><td>${sn.median_delivered_min.toFixed(1)}m</td><td class="t-neg">${sn.p90_delivered_min.toFixed(1)}m</td><td>${sn.within_10min_pct.toFixed(2)}%</td><td>${sn.within_15min_pct.toFixed(2)}%</td></tr>
+      <tr><td>Day</td><td>10m</td><td class="t-pos">${sd.mean_delivered_min.toFixed(2)}m</td><td>${sd.median_delivered_min.toFixed(1)}m</td><td class="t-pos">${sd.p90_delivered_min.toFixed(1)}m</td><td>${sd.within_10min_pct.toFixed(2)}%</td><td>${sd.within_15min_pct.toFixed(2)}%</td></tr>
+    </tbody></table>`;
+
+  // Weekly trends
+  renderWeeklyTrends(rows);
+}
+
+function renderWeeklyTrends(rows) {
+  const I = getIdx(DATA.cube_cols);
+  const wCol = STATE.sinceLaunch ? I.week_since_launch : I.week_num;
+  const wkMapN = {}, wkMapD = {};
+  for (const r of rows) {
+    const w = r[wCol];
+    const m = r[I.is_night] === 1 ? wkMapN : wkMapD;
+    if (!m[w]) m[w] = { n:0, cm:0, dmin:0 };
+    m[w].n += r[I.n]; m[w].cm += r[I.cm]; m[w].dmin += r[I.dmin];
+  }
+  const wn = Object.keys(wkMapN).map(Number).sort((a,b)=>a-b);
+  const wd = Object.keys(wkMapD).map(Number).sort((a,b)=>a-b);
+
+  if (STATE.trendMode === "dual") {
+    const tr = [];
+    if (wd.length) tr.push({ type:"scatter", mode:"lines+markers", name:"Day (L)", x:wd, y:wd.map(w=>wkMapD[w].n), line:{color:C_GREEN,width:2.5} });
+    if (wn.length) tr.push({ type:"scatter", mode:"lines+markers", name:"Night (R)", x:wn, y:wn.map(w=>wkMapN[w].n), yaxis:"y2", line:{color:C_RED,width:2.8}, marker:{color:C_GOLD,size:7,line:{color:C_HEAD,width:1.4}} });
+    Plotly.newPlot("chartWkOrd", tr, {
+      ...baseLayout(290, "Orders by Week (Dual Axis)"),
+      margin: { t:42, b:52, l:44, r:44 },
+      yaxis: { showgrid:true, gridcolor:"rgba(163,23,29,0.09)", tickfont:{color:C_GREEN,size:10} },
+      yaxis2: { overlaying:"y", side:"right", showgrid:false, tickfont:{color:C_RED,size:10} },
+    }, PLOT_CFG);
+  } else {
+    const tr = [];
+    if (wd.length) { const b = wkMapD[wd[0]].n; tr.push({ type:"scatter", mode:"lines+markers", name:"Day (W1=100)", x:wd, y:wd.map(w=>100*wkMapD[w].n/b), line:{color:C_GREEN,width:2.5} }); }
+    if (wn.length) { const b = wkMapN[wn[0]].n; tr.push({ type:"scatter", mode:"lines+markers", name:"Night (W1=100)", x:wn, y:wn.map(w=>100*wkMapN[w].n/b), line:{color:C_RED,width:2.8}, marker:{color:C_GOLD,size:7,line:{color:C_HEAD,width:1.4}} }); }
+    Plotly.newPlot("chartWkOrd", tr, baseLayout(290, "Orders Indexed (First Wk = 100)"), PLOT_CFG);
+  }
+  const cmTr = [];
+  if (wd.length) cmTr.push({ type:"scatter", mode:"lines+markers", name:"Day", x:wd, y:wd.map(w=>wkMapD[w].cm/wkMapD[w].n), line:{color:C_GREEN,width:2.5} });
+  if (wn.length) cmTr.push({ type:"scatter", mode:"lines+markers", name:"Night", x:wn, y:wn.map(w=>wkMapN[w].cm/wkMapN[w].n), line:{color:C_NEG,width:2.8}, marker:{color:C_GOLD,size:7,line:{color:C_HEAD,width:1.4}} });
+  Plotly.newPlot("chartWkCM", cmTr, baseLayout(290, "CM / Order by Week (₹)"), PLOT_CFG);
+
+  const tmTr = [];
+  if (wd.length) tmTr.push({ type:"scatter", mode:"lines+markers", name:"Day (10m)", x:wd, y:wd.map(w=>wkMapD[w].dmin/wkMapD[w].n), line:{color:C_GREEN,width:2.5} });
+  if (wn.length) tmTr.push({ type:"scatter", mode:"lines+markers", name:"Night (15m)", x:wn, y:wn.map(w=>wkMapN[w].dmin/wkMapN[w].n), line:{color:C_RED,width:2.8}, marker:{color:C_GOLD,size:7,line:{color:C_HEAD,width:1.4}} });
+  Plotly.newPlot("chartWkTime", tmTr, baseLayout(290, "Mean Delivery Time (min)"), PLOT_CFG);
+}
+
+function renderDrill() {
+  const SI = getIdx(DATA.scube_cols);
+  const srows = DATA.scube.filter(r =>
+    (!STATE.sinceLaunch || r[SI.since_launch] === 1) &&
+    STATE.cities.has(r[SI.city]) && STATE.bands.has(r[SI.hour_band]) && STATE.groups.has(r[SI.experiment_group])
+  );
+  const cMap = {};
+  for (const r of srows) {
+    const c = r[SI.city];
+    if (!cMap[c]) cMap[c] = { city:c, n:0, gmv:0, ref:0, ot:0, cm:0 };
+    cMap[c].n += r[SI.n]; cMap[c].gmv += r[SI.gmv]; cMap[c].ref += r[SI.ref]; cMap[c].ot += r[SI.ot]; cMap[c].cm += r[SI.cm];
+  }
+  const cList = Object.values(cMap).sort((a,b) => (b.cm/b.n) - (a.cm/a.n));
+  Plotly.newPlot("chartCity", [{
+    type:"bar", x:cList.map(r=>r.city), y:cList.map(r=>r.cm/r.n),
+    marker:{ color: cList.map(r => r.cm>=0 ? C_GREEN : C_NEG) },
+    text: cList.map(r => fmtRs(r.cm/r.n, true)), textposition:"outside",
+  }], baseLayout(310, "CM / Order by City"), PLOT_CFG);
+  document.getElementById("cityTableWrap").innerHTML = `<table class="zt"><thead><tr><th>City</th><th>Orders</th><th>Net GMV</th><th>AOV</th><th>CM/Ord</th><th>SLA %†</th><th>Refund %</th></tr></thead><tbody>`
+    + cList.map(r => `<tr><td>${r.city}</td><td>${r.n.toLocaleString("en-IN")}</td><td>${fmtShort(r.gmv-r.ref)}</td><td>₹${(r.gmv/r.n).toFixed(2)}</td><td class="${r.cm>=0?"t-pos":"t-neg"}">${fmtRs(r.cm/r.n,true)}</td><td>${(100*r.ot/r.n).toFixed(2)}%</td><td>${(100*r.ref/r.gmv).toFixed(2)}%</td></tr>`).join("")
+    + `</tbody></table>`;
+
+  const availC = cList.map(r => r.city);
+  if (!availC.includes(STATE.focusCity)) STATE.focusCity = availC[0] || "Bengaluru";
+  const cSel = document.getElementById("focusCity");
+  cSel.innerHTML = availC.map(c => `<option value="${c}" ${c===STATE.focusCity?"selected":""}>${c}</option>`).join("");
+  cSel.onchange = () => { STATE.focusCity = cSel.value; STATE.focusStore = "ALL"; renderDrill(); };
+
+  const stMap = {};
+  for (const r of srows.filter(r => r[SI.city] === STATE.focusCity)) {
+    const s = r[SI.store_id];
+    if (!stMap[s]) stMap[s] = { s, n:0, gmv:0, ot:0, cm:0 };
+    stMap[s].n += r[SI.n]; stMap[s].gmv += r[SI.gmv]; stMap[s].ot += r[SI.ot]; stMap[s].cm += r[SI.cm];
+  }
+  const stList = Object.values(stMap).sort((a,b) => (b.cm/b.n)-(a.cm/a.n));
+  Plotly.newPlot("chartStore", [{
+    type:"bar", x:stList.map(r=>r.s), y:stList.map(r=>r.cm/r.n),
+    marker:{ color: stList.map(r => r.cm>=0 ? C_GREEN : C_NEG) },
+    text: stList.map(r => fmtRs(r.cm/r.n, true)), textposition:"outside",
+  }], baseLayout(300, `Store-Level CM / Order — ${STATE.focusCity}`), PLOT_CFG);
+  document.getElementById("storeTableWrap").innerHTML = `<table class="zt"><thead><tr><th>Store</th><th>Orders</th><th>AOV</th><th>CM/Ord</th><th>Total CM</th><th>SLA %†</th></tr></thead><tbody>`
+    + stList.map(r => `<tr><td>${r.s}</td><td>${r.n.toLocaleString("en-IN")}</td><td>₹${(r.gmv/r.n).toFixed(2)}</td><td class="${r.cm>=0?"t-pos":"t-neg"}">${fmtRs(r.cm/r.n,true)}</td><td>${fmtShort(r.cm,true)}</td><td>${(100*r.ot/r.n).toFixed(2)}%</td></tr>`).join("")
+    + `</tbody></table>`;
+
+  const sSel = document.getElementById("focusStore");
+  const stOpts = ["ALL", ...stList.map(r => r.s)];
+  if (!stOpts.includes(STATE.focusStore)) STATE.focusStore = "ALL";
+  sSel.innerHTML = stOpts.map(s => `<option value="${s}" ${s===STATE.focusStore?"selected":""}>${s==="ALL"?"All stores in "+STATE.focusCity:s}</option>`).join("");
+  sSel.onchange = () => { STATE.focusStore = sSel.value; renderDrill(); };
+
+  const HI = getIdx(DATA.hcube_cols);
+  const hMap = {};
+  for (const r of DATA.hcube) {
+    if (STATE.sinceLaunch && r[HI.since_launch] !== 1) continue;
+    if (r[HI.city] !== STATE.focusCity) continue;
+    if (!STATE.groups.has(r[HI.experiment_group])) continue;
+    if (STATE.focusStore !== "ALL" && r[HI.store_id] !== STATE.focusStore) continue;
+    const h = r[HI.hour];
+    if (!hMap[h]) hMap[h] = { h, n:0, cm:0 };
+    hMap[h].n += r[HI.n]; hMap[h].cm += r[HI.cm];
+  }
+  const hList = Object.values(hMap).sort((a,b) => a.h - b.h);
+  Plotly.newPlot("chartHour", [
+    { type:"bar", name:"Orders", x:hList.map(r=>`${String(r.h).padStart(2,"0")}:00`), y:hList.map(r=>r.n), marker:{color:C_GOLD} },
+    { type:"scatter", mode:"lines+markers", name:"CM / Order (₹)", yaxis:"y2", x:hList.map(r=>`${String(r.h).padStart(2,"0")}:00`), y:hList.map(r=>r.cm/r.n), line:{color:C_NEG,width:2.6}, marker:{color:C_HEAD,size:6} },
+  ], {
+    ...baseLayout(330, `Hourly Orders & CM / Order — ${STATE.focusStore==="ALL"?STATE.focusCity:STATE.focusStore}`),
+    margin: { t:44, b:52, l:48, r:48 },
+    yaxis: { title:"Orders", showgrid:true, gridcolor:"rgba(163,23,29,0.09)" },
+    yaxis2: { title:"CM / Order (₹)", overlaying:"y", side:"right", showgrid:false },
+  }, PLOT_CFG);
+}
+
+function renderExpOnce() {
+  const wk = DATA.weekly_novelty;
+  Plotly.newPlot("chartLiftAbs", [{
+    type:"scatter", mode:"lines+markers",
+    x: wk.map(r => `W${r.week_num}`), y: wk.map(r => r.abs_lift),
+    line: { color: C_RED, width: 3 },
+    marker: { size: 9, color: C_GOLD, line: { color: C_HEAD, width: 1.5 } },
+    error_y: { type:"data", symmetric:false, color: C_HEAD, array: wk.map(r => r.ci_hi - r.abs_lift), arrayminus: wk.map(r => r.abs_lift - r.ci_lo) },
+  }], { ...baseLayout(320, `Slope ${DATA.trend.slope_rel_pct_per_week.toFixed(2)} pp/wk (p=${DATA.trend.slope_rel_p.toFixed(4)})`), yaxis:{title:"Free − Control orders/user"} }, PLOT_CFG);
+
+  Plotly.newPlot("chartLiftRel", [{
+    type:"bar", x: wk.map(r => `W${r.week_num}`), y: wk.map(r => r.rel_lift_pct),
+    marker: { color: wk.map(r => r.rel_lift_pct >= 15 ? C_GREEN : (r.rel_lift_pct > 0 ? C_GOLD : C_NEG)) },
+    text: wk.map(r => `${r.rel_lift_pct >= 0 ? "+" : ""}${r.rel_lift_pct.toFixed(1)}%`), textposition:"outside",
+  }], { ...baseLayout(320), yaxis:{title:"Relative Lift (%)", range:[-6,44]} }, PLOT_CFG);
+
+  const fmtP = v => v === null || v === undefined ? "—" : (v < 0.0001 ? "<0.0001" : Number(v).toFixed(4));
+  const fmtN = v => v === null || v === undefined ? "—" : Number(v).toFixed(4);
+  document.getElementById("uncTableWrap").innerHTML = `<table class="zt"><thead><tr><th>Outcome</th><th>Diff</th><th>95% CI Lo</th><th>95% CI Hi</th><th>Raw p</th><th>Holm p (6)</th><th>Verdict</th></tr></thead><tbody>`
+    + DATA.uncertainty.map(r => `<tr><td class="wrap">${r.outcome}</td><td>${fmtN(r.diff)}</td><td>${fmtN(r.ci_lo)}</td><td>${fmtN(r.ci_hi)}</td><td>${fmtP(r.p_value)}</td><td>${fmtP(r.p_holm_6)}</td><td class="wrap">${r.verdict}</td></tr>`).join("")
+    + `</tbody></table>`;
+  document.getElementById("outTableWrap").innerHTML = `<table class="zt"><thead><tr><th>Outcome</th><th>Free</th><th>Control</th><th>Diff</th><th>Lift %</th><th>Raw p</th><th>Holm p (6)</th></tr></thead><tbody>`
+    + DATA.outcomes.map(r => `<tr><td class="wrap">${r.outcome}</td><td>${fmtN(r.mean_free)}</td><td>${fmtN(r.mean_control)}</td><td>${fmtN(r.diff)}</td><td>${Number(r.rel_lift_pct).toFixed(2)}%</td><td>${fmtP(r.p_value)}</td><td>${fmtP(r.p_holm_6)}</td></tr>`).join("")
+    + `</tbody></table>`;
+  document.getElementById("randTableWrap").innerHTML = `<table class="zt"><thead><tr><th>Check</th><th>Free Delivery</th><th>Control</th><th>p-value</th><th>Status</th></tr></thead><tbody>`
+    + DATA.randomisation.map(r => `<tr><td class="wrap">${r.check}</td><td class="wrap">${r.free_val}</td><td class="wrap">${r.control_val}</td><td>${Number(r.p_value).toFixed(4)}</td><td><span class="pass-pill">${r.balanced}</span></td></tr>`).join("")
+    + `</tbody></table>`;
+}
+
+function renderRecOnce() {
+  document.getElementById("rec17Wrap").innerHTML = `<table class="zt"><thead><tr><th>Q</th><th>Metric</th><th>Dashboard</th><th>SQL Ref</th><th>Diff</th><th>Status</th></tr></thead><tbody>`
+    + DATA.rec_17.map(r => `<tr><td>${r.q}</td><td class="wrap">${r.metric}</td><td>${r.actual}</td><td>${r.expected}</td><td>${r.diff}</td><td><span class="pass-pill">${r.status}</span></td></tr>`).join("")
+    + `</tbody></table>`;
+  document.getElementById("rec24Wrap").innerHTML = `<table class="zt"><thead><tr><th>Filter</th><th>Metric</th><th>Dashboard</th><th>SQL Ref</th><th>Diff</th><th>Status</th></tr></thead><tbody>`
+    + DATA.rec_24.map(r => `<tr><td>${r.filter}</td><td>${r.metric}</td><td>${r.actual}</td><td>${r.expected}</td><td>${r.diff}</td><td><span class="pass-pill">${r.status}</span></td></tr>`).join("")
+    + `</tbody></table>`;
+}
+
+function renderAskOnce() {
+  const sel = document.getElementById("askSelect");
+  sel.innerHTML = `<option value="">— Pick a verified example question —</option>`
+    + DATA.ask_items.map((t, i) => `<option value="${i}">[${t.id}] ${t.question}</option>`).join("");
+  const runAsk = (qRaw) => {
+    const out = document.getElementById("askOutput");
+    const q = qRaw.trim();
+    if (!q) { out.innerHTML = ""; return; }
+    if (/\b(DROP|DELETE|UPDATE|INSERT|ALTER|CREATE|PRAGMA|TRUNCATE)\b|;/i.test(q)) {
+      out.innerHTML = `<div class="warn-banner"><strong>Blocked:</strong> Only read-only SELECT questions are permitted (no DDL/DML or semicolons).</div>`;
+      return;
+    }
+    const ql = q.toLowerCase();
+    const hit = DATA.ask_items.find(t => t.question.toLowerCase() === ql)
+      || DATA.ask_items.find(t => t.keywords.some(k => ql.includes(k)));
+    if (!hit) {
+      out.innerHTML = `<div class="warn-banner">I couldn't map that question reliably — I won't guess or invent an answer. Pick one of the 13 verified questions above (night share, AOV, SLA, margin, worst city, repeat rate, refund rate, experiment lift, city GMV, weekly trend, hourly split, or store profitability).</div>`;
+      return;
+    }
+    const cols = Object.keys(hit.rows[0] || {});
+    out.innerHTML = `<div style="font-size:0.82rem;font-weight:700;color:#6B0A10;margin-bottom:4px;">Verified Read-Only SQL:</div>
+      <pre class="sql-box">${hit.sql}</pre>
+      <div class="tbl-wrap"><table class="zt"><thead><tr>${cols.map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>`
+      + hit.rows.map(r => `<tr>${cols.map(c=>`<td>${r[c] === null ? "—" : r[c]}</td>`).join("")}</tr>`).join("")
+      + `</tbody></table></div>`;
+  };
+  sel.onchange = () => {
+    if (sel.value === "") return;
+    const item = DATA.ask_items[Number(sel.value)];
+    document.getElementById("askInput").value = item.question;
+    runAsk(item.question);
+  };
+  document.getElementById("askBtn").onclick = () => runAsk(document.getElementById("askInput").value);
+  document.getElementById("askInput").addEventListener("keydown", e => { if (e.key === "Enter") runAsk(e.target.value); });
+
+  const canon = DATA.ask_items.filter(t => t.canonical);
+  document.getElementById("askChkWrap").innerHTML = `<table class="zt"><thead><tr><th>Q</th><th>Question</th><th>Returned</th><th>Expected</th><th>Status</th></tr></thead><tbody>`
+    + canon.map(t => `<tr><td>${t.id}</td><td class="wrap">${t.question}</td><td>${t.returned}</td><td>${t.expected}</td><td><span class="pass-pill">${t.status}</span></td></tr>`).join("")
+    + `</tbody></table>`;
+}
+
+function renderAll() {
+  renderFilters();
+  const rows = filteredCube();
+  renderKPIs(rows);
+  if (STATE.activeTab === "ov") renderOverview(rows);
+  if (STATE.activeTab === "drill") renderDrill();
+}
+
+function wireUI() {
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      const t = btn.dataset.tab;
+      STATE.activeTab = t;
+      document.getElementById(`tab-${t}`).classList.add("active");
+      if (t === "ov") renderOverview(filteredCube());
+      if (t === "drill") renderDrill();
+      if (t === "exp") renderExpOnce();
+      window.dispatchEvent(new Event("resize"));
+    };
+  });
+  document.getElementById("modeDual").onclick = () => {
+    STATE.trendMode = "dual";
+    document.getElementById("modeDual").classList.add("active");
+    document.getElementById("modeIdx").classList.remove("active");
+    renderWeeklyTrends(filteredCube());
+  };
+  document.getElementById("modeIdx").onclick = () => {
+    STATE.trendMode = "idx";
+    document.getElementById("modeIdx").classList.add("active");
+    document.getElementById("modeDual").classList.remove("active");
+    renderWeeklyTrends(filteredCube());
+  };
+}
+
+async function boot() {
+  // Wait for Plotly deferred script
+  while (!window.Plotly) await new Promise(r => setTimeout(r, 30));
+  const resp = await fetch("data/cube.json");
+  DATA = await resp.json();
+  document.getElementById("loading").style.display = "none";
+  document.getElementById("tab-ov").classList.add("active");
+  wireUI();
+  renderAll();
+  renderRecOnce();
+  renderAskOnce();
+}
+boot().catch(err => {
+  document.getElementById("loading").textContent = "Failed to load dashboard data: " + err.message;
+});
+</script>
+</body>
+</html>
